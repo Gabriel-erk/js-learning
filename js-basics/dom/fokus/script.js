@@ -40,6 +40,7 @@ longoBt.addEventListener('click', () => {
 
 // function para permitir alterar o contexto == alterar imagem de fundo quando clicar em tal botão específico (cliquei em foco, vai para o contexto dele, cliquei em descanso curto, vai para o contexto dele etc)
 // function criada com o objetivo de reduzir quantidade de códigos repetidos (como está acima) que não tem diferenćas significativas entre si
+// contexto == 'foco', 'descanso-curto' || 'descanso-longo', pois se parar para ver, o valor dos atributos 'data-contexto' que alteramos em cada um dos eventListeners para CADA botão acima (o que gerava a repetićão de código e motivou a criaćão dessa function) é o mesmo nome que usamos no caminho da img quando clicamos naquele botão em específico, (html.setAttribute('data-contexto', 'foco') bannert.setAttribute('src', /imagens/foco.png) era apenas isso para cada um dos botões, coisa que, se desse problema , mudariamos em CADA uma das partes do código, coisa que, o DRY não recomenda, fora que ficar repetingo e repetingo código não é uma boa prática)
 function alterarContexto(contexto) {
     html.setAttribute('data-contexto', contexto);
     banner.setAttribute('src', `/imagens/${contexto}.png`);
